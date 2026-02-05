@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a1a2e">
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="settings.css">
+    <title>설정 - Smart QR Scanner</title>
+</head>
+
+<body>
+    <div class="app">
+        <header class="header">
+            <h1 class="page-title"><i class="fas fa-cog"></i> 설정</h1>
+        </header>
+
+        <main class="settings-container">
+            <section class="settings-section">
+                <h2 class="section-title">화면</h2>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <i class="fas fa-moon"></i>
+                        <div>
+                            <span class="setting-label">다크 모드</span>
+                            <span class="setting-desc">어두운 테마 사용</span>
+                        </div>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="dark-mode-toggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <i class="fas fa-volume-up"></i>
+                        <div>
+                            <span class="setting-label">스캔 사운드</span>
+                            <span class="setting-desc">QR 인식 시 소리 재생</span>
+                        </div>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="sound-toggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <i class="fas fa-vibrate"></i>
+                        <div>
+                            <span class="setting-label">진동</span>
+                            <span class="setting-desc">QR 인식 시 진동</span>
+                        </div>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="vibration-toggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="settings-section">
+                <h2 class="section-title">데이터</h2>
+                <div class="setting-item clickable" id="clear-history">
+                    <div class="setting-info">
+                        <i class="fas fa-trash-alt"></i>
+                        <div>
+                            <span class="setting-label">이력 삭제</span>
+                            <span class="setting-desc">모든 스캔 이력 삭제</span>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </section>
+
+            <section class="settings-section">
+                <h2 class="section-title">정보</h2>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <span class="setting-label">버전</span>
+                            <span class="setting-desc">1.0.0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item"><i class="fas fa-qrcode"></i><span>스캔</span></a>
+            <a href="history.html" class="nav-item"><i class="fas fa-history"></i><span>이력</span></a>
+            <a href="settings.html" class="nav-item active"><i class="fas fa-cog"></i><span>설정</span></a>
+        </nav>
+    </div>
+
+    <div id="toast" class="toast hidden"><i class="fas fa-check"></i><span id="toast-message"></span></div>
+
+    <script src="settings.js"></script>
+</body>
+
+</html>

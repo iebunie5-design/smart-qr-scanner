@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="description" content="Smart QR Scanner - 빠르고 간편한 QR 코드 스캐너">
+    
+    <!-- PWA 설정 -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    
+    <!-- 폰트 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- 아이콘 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- 스타일 -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <title>Smart QR Scanner</title>
+</head>
+<body>
+    <!-- 로딩 화면 -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-icon">
+                <i class="fas fa-qrcode"></i>
+            </div>
+            <h1>Smart QR Scanner</h1>
+            <div class="loading-spinner"></div>
+            <p>카메라 준비 중...</p>
+        </div>
+    </div>
+
+    <!-- 메인 앱 -->
+    <div id="app" class="app hidden">
+        <!-- 헤더 -->
+        <header class="header">
+            <h1 class="logo">
+                <i class="fas fa-qrcode"></i>
+                Smart QR
+            </h1>
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn" title="테마 전환">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- 카메라 컨테이너 -->
+        <main class="scanner-container">
+            <!-- 비디오 영역 -->
+            <div class="video-wrapper">
+                <video id="video" autoplay playsinline></video>
+                <canvas id="canvas" class="hidden"></canvas>
+                
+                <!-- 스캔 오버레이 -->
+                <div class="scan-overlay">
+                    <div class="scan-frame">
+                        <div class="corner top-left"></div>
+                        <div class="corner top-right"></div>
+                        <div class="corner bottom-left"></div>
+                        <div class="corner bottom-right"></div>
+                        <div class="scan-line"></div>
+                    </div>
+                    <p class="scan-hint">QR 코드를 프레임 안에 맞춰주세요</p>
+                </div>
+
+                <!-- 카메라 에러 -->
+                <div id="camera-error" class="camera-error hidden">
+                    <i class="fas fa-video-slash"></i>
+                    <h3>카메라 접근 불가</h3>
+                    <p>카메라 권한을 허용해주세요</p>
+                    <button id="retry-camera" class="btn btn-primary">
+                        <i class="fas fa-redo"></i> 다시 시도
+                    </button>
+                </div>
+            </div>
+
+            <!-- 컨트롤 버튼들 -->
+            <div class="controls">
+                <button id="flash-btn" class="control-btn" title="플래시">
+                    <i class="fas fa-bolt"></i>
+                    <span>플래시</span>
+                </button>
+                <button id="switch-camera-btn" class="control-btn" title="카메라 전환">
+                    <i class="fas fa-sync-alt"></i>
+                    <span>전환</span>
+                </button>
+                <button id="gallery-btn" class="control-btn" title="갤러리에서 선택">
+                    <i class="fas fa-image"></i>
+                    <span>갤러리</span>
+                </button>
+                <input type="file" id="file-input" accept="image/*" class="hidden">
+            </div>
+        </main>
+
+        <!-- 하단 네비게이션 -->
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item active">
+                <i class="fas fa-qrcode"></i>
+                <span>스캔</span>
+            </a>
+            <a href="history.html" class="nav-item">
+                <i class="fas fa-history"></i>
+                <span>이력</span>
+            </a>
+            <a href="settings.html" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>설정</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- 결과 모달 -->
+    <div id="result-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="result-icon success">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>QR 코드 인식 완료!</h2>
+            </div>
+            <div class="modal-body">
+                <div class="result-type">
+                    <span id="result-type-badge" class="badge">텍스트</span>
+                </div>
+                <div class="result-content">
+                    <p id="result-text"></p>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="copy-btn" class="btn btn-secondary">
+                    <i class="fas fa-copy"></i> 복사
+                </button>
+                <button id="open-btn" class="btn btn-primary hidden">
+                    <i class="fas fa-external-link-alt"></i> 열기
+                </button>
+                <button id="close-modal-btn" class="btn btn-ghost">
+                    계속 스캔
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 토스트 알림 -->
+    <div id="toast" class="toast hidden">
+        <i class="fas fa-check"></i>
+        <span id="toast-message">복사되었습니다</span>
+    </div>
+
+    <!-- jsQR 라이브러리 -->
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    
+    <!-- 앱 스크립트 -->
+    <script src="app.js"></script>
+</body>
+</html>
